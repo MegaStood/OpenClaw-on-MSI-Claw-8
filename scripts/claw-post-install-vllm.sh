@@ -5,6 +5,14 @@
 # Run this ONCE after first boot and WiFi connection
 # Usage: chmod +x claw-post-install-vllm.sh && sudo bash claw-post-install-vllm.sh
 # ============================================================
+#
+# NOTE (2026-11): this script builds the LEGACY native vLLM v0.14 stack (torch 2.10 + IPEX),
+# which is why it sources /opt/intel/oneapi/setvars.sh at runtime in ~/.bashrc. The current
+# recommended stack is upstream vLLM v0.32/v0.33 with the Intel XPU backend (torch 2.14+xpu,
+# vllm-xpu-kernels 0.1.15.4), where sourcing setvars.sh at runtime BREAKS oneDNN ("Backends
+# mismatch"). For that stack use the vllm/vllm-openai-xpu image or vLLM's requirements/xpu.txt
+# pins, and set SYCL_UR_USE_LEVEL_ZERO_V2=0. See LUNAR_LAKE_COMPATIBILITY.md in this repo and
+# in MegaStood/llm-scaler.
 
 set -e
 
